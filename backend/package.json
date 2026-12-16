@@ -1,0 +1,16 @@
+{
+  "name": "proscore-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API back-end de ProScore : paris sportifs en jetons virtuels",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
