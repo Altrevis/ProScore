@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ParisLab — banc d'essai API-Football</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">⚽ <span>ParisLab</span></a>
+    <form id="search-form" class="search" role="search">
+      <input name="q" type="search" placeholder="Équipe, joueur, compétition… (3 car. min)" autocomplete="off">
+    </form>
+    <div class="pills">
+      <button class="pill-btn" id="clock-pill" data-action="open-clock" title="Horloge de simulation"></button>
+      <a class="pill-btn" id="quota-pill" href="#/quota" title="Quota API"></a>
+      <span class="pill-btn wallet" id="wallet-pill" title="Solde fictif"></span>
+      <button class="pill-btn only-narrow" id="slip-toggle">Coupon <b id="slip-count">0</b></button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar">
+      <a href="#/" data-nav="/">📅 Matchs</a>
+      <a href="#/live" data-nav="/live">🔴 En direct</a>
+      <a href="#/competitions" data-nav="/competitions">🏆 Compétitions</a>
+      <a href="#/odds" data-nav="/odds">💹 Cotes</a>
+      <a href="#/bets" data-nav="/bets">🎟️ Mes paris</a>
+      <a href="#/explorer" data-nav="/explorer">🧪 Explorateur API</a>
+      <a href="#/quota" data-nav="/quota">📊 Quota &amp; diagnostic</a>
+      <h4>Ligues populaires</h4>
+      <div id="popular-leagues"></div>
+      <p class="disclaimer">Argent fictif uniquement. Outil de test de l'API, pas un site de paris réel.</p>
+    </nav>
+    <main id="view" tabindex="-1"></main>
+    <aside class="betslip" id="betslip"></aside>
+  </div>
+
+  <dialog id="clock-dlg">
+    <form method="dialog" id="clock-form">
+      <h3>Horloge de simulation</h3>
+      <p class="muted small">
+        Le plan gratuit limite les saisons accessibles. En simulation, le site fait « comme si » nous étions à la date choisie :
+        les résultats des matchs postérieurs sont masqués, vous pouvez parier dessus, puis avancer le temps pour régler vos paris.
+      </p>
+      <label class="field">Date et heure simulées
+        <input type="datetime-local" id="sim-input">
+      </label>
+      <div class="toolbar">
+        <button type="button" class="btn small" data-shift="-86400000">−1 j</button>
+        <button type="button" class="btn small" data-shift="3600000">+1 h</button>
+        <button type="button" class="btn small" data-shift="10800000">+3 h</button>
+        <button type="button" class="btn small" data-shift="86400000">+1 j</button>
+        <button type="button" class="btn small" data-shift="604800000">+1 sem.</button>
+      </div>
+      <div class="toolbar" id="sim-presets"></div>
+      <menu class="toolbar end">
+        <button value="real" class="btn ghost">Revenir au temps réel</button>
+        <button value="cancel" class="btn ghost">Fermer</button>
+        <button value="apply" class="btn primary">Appliquer</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <div id="toasts" aria-live="polite"></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
